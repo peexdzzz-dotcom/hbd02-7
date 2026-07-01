@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>For You ✨</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;500&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Kanit',sans-serif;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    width:100vw;
+    background:black;
+}
+
+/* ---------- INTRO ---------- */
+
+#intro{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:black;
+    z-index:10;
+}
+
+.envelope{
+    font-size:90px;
+    cursor:pointer;
+    animation:float 3s ease-in-out infinite;
+    transition:0.3s;
+}
+
+.envelope:hover{
+    transform:scale(1.08);
+}
+
+@keyframes float{
+    0%{transform:translateY(0px);}
+    50%{transform:translateY(-15px);}
+    100%{transform:translateY(0px);}
+}
+
+/* ---------- MAIN ---------- */
+
+#main{
+    position:absolute;
+    width:100%;
+    height:100%;
+    opacity:0;
+    transition:1.5s;
+    background:url('bg1.jpg') center/cover no-repeat;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:25px;
+}
+
+/* overlay */
+
+.overlay{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.25);
+}
+
+/* glass card */
+
+.card{
+    position:relative;
+    z-index:2;
+
+    width:100%;
+    max-width:360px;
+
+    padding:30px;
+
+    border-radius:25px;
+
+    background:rgba(255,255,255,0.12);
+
+    backdrop-filter:blur(10px);
+
+    color:rgb(255, 0, 0);
+
+    text-align:center;
+
+    box-shadow:0 0 30px rgba(255,255,255,0.15);
+}
+
+/* title */
+
+h1{
+    font-size:28px;
+    margin-bottom:20px;
+}
+
+/* message */
+
+#message{
+    font-size:18px;
+    line-height:1.8;
+    min-height:150px;
+    white-space:pre-line;
+}
+
+/* sparkle */
+
+.sparkle{
+    position:absolute;
+    width:4px;
+    height:4px;
+    background:white;
+    border-radius:50%;
+    animation:spark 3s linear infinite;
+    opacity:0.7;
+}
+
+@keyframes spark{
+    from{
+        transform:translateY(0px);
+        opacity:0;
+    }
+
+    50%{
+        opacity:1;
+    }
+
+    to{
+        transform:translateY(-100px);
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+
+<audio id="bgm" loop>
+    <source src="hbs.mp3" type="audio/mpeg">
+</audio>
+
+<body>
+
+<!-- INTRO -->
+
+<div id="intro">
+
+    <div class="envelope" onclick="openCard()">
+        ✉️
+    </div>
+
+</div>
+
+<!-- MAIN -->
+
+<div id="main">
+
+    <div class="overlay"></div>
+
+    <div class="card">
+
+        <h1>🍻 For my uncle 🍻</h1>
+
+        <div id="message"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+const text = 
+`สุขสันต์วันเกิดนะครับลุงง
+
+ขอให้ปีนี้เป็นไปตามที่หวังสุขภาพแข็งแรง
+ไม่เจ็บไข้ได้ป่วย เพลาๆแอลด้วยนะคับ 
+
+ขอให้เป็นปีที่มีความสุขไม่มีอุปสรรค์ใดๆ
+จากหลานคนรวย 😁`;
+
+let i = 0;
+
+function typeWriter(){
+
+    if(i < text.length){
+
+        document.getElementById("message").innerHTML += text.charAt(i);
+
+        i++;
+
+        setTimeout(typeWriter, 60);
+    }
+}
+
+function openCard(){
+
+    document.getElementById("bgm").play();
+    
+    // พลุ
+
+    confetti({
+        particleCount:150,
+        spread:120,
+        origin:{ y:0.6 }
+    });
+
+    // ซ่อน intro
+
+    document.getElementById("intro").style.opacity = "0";
+
+    setTimeout(()=>{
+
+        document.getElementById("intro").style.display = "none";
+
+        // เปิด main
+
+        document.getElementById("main").style.opacity = "1";
+
+        typeWriter();
+
+        createSparkles();
+
+    },800);
+}
+
+/* sparkle effect */
+
+function createSparkles(){
+
+    for(let i=0;i<40;i++){
+
+        let s = document.createElement("div");
+
+        s.classList.add("sparkle");
+
+        s.style.left = Math.random()*100 + "vw";
+
+        s.style.top = Math.random()*100 + "vh";
+
+        s.style.animationDelay = Math.random()*3 + "s";
+
+        document.body.appendChild(s);
+    }
+}
+
+</script>
+
+</body>
+</html>
